@@ -22,5 +22,13 @@
     "tags": ["外部イベント", "イベント", "コンテスト", "AI"],
     "date": "2026-09-28",
     "author": "SDS情報局"
+  },
+  {
+    "id": "sds-info-history",
+    "title": "SDS情報局ができるまで",
+    "summary": "Advent Calendar 2026 参加記事。SDS情報局が生まれたきっかけと、現在の活動内容を紹介します",
+    "tags": ["SDS情報局", "運営", "Advent Calendar"],
+    "date": "2026-12-04",
+    "author": "SDS情報局"
   }
 ]
