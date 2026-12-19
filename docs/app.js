@@ -16,7 +16,7 @@ const ZEMI_FIELD_MAP = {
 
 let activeZemiFields = new Set();
 
-/* ========== 1次志望者数（3/18 23:35〜23:45時点） ========== */
+/* ========== 昨年度（2026年度選考）の1次志望者数（3/18 23:35〜23:45時点） ========== */
 const ZEMI_ASPIRANTS = {
   '七丈直弘': 4,
   '福田玄明': 8,
@@ -26,7 +26,7 @@ const ZEMI_ASPIRANTS = {
   '寺田麻佑': 1,
   '檜山敦': 0,
   '渡部敏明': 0,
-  'WOO YU JIN': 1,
+  'ウ・ユジン': 1,
   '植松良公': 6,
   '加藤諒': 8,
   '欅惇志': 6,
@@ -38,7 +38,7 @@ const ZEMI_ASPIRANTS = {
   '谷田川達也': 1,
 };
 
-/* ========== 1次選考合格者数 ========== */
+/* ========== 昨年度（2026年度選考）の1次選考合格者数 ========== */
 const ZEMI_APPLICANTS = {
   '七丈直弘': 4,
   '福田玄明': 8,
@@ -48,7 +48,7 @@ const ZEMI_APPLICANTS = {
   '寺田麻佑': 1,
   '檜山敦': 0,
   '渡部敏明': 0,
-  'WOO YU JIN': 1,
+  'ウ・ユジン': 1,
   '植松良公': 6,
   '加藤諒': 8,
   '欅惇志': 5,
@@ -611,7 +611,7 @@ function createZemiCard(zemi, index) {
   if (aspirants != null) {
     const aspStat = document.createElement('span');
     aspStat.className = 'zemi-stat zemi-stat-applicants';
-    aspStat.textContent = '志望 ' + aspirants + '人';
+    aspStat.textContent = '昨年志望 ' + aspirants + '人';
     statsRow.appendChild(aspStat);
   }
 
@@ -619,7 +619,7 @@ function createZemiCard(zemi, index) {
   if (applicants != null) {
     const appStat = document.createElement('span');
     appStat.className = 'zemi-stat zemi-stat-passed';
-    appStat.textContent = '1次合格 ' + applicants + '人';
+    appStat.textContent = '昨年1次合格 ' + applicants + '人';
     statsRow.appendChild(appStat);
   }
 
@@ -673,6 +673,22 @@ function openZemiModal(zemi) {
       }
     });
     html += '</dl>';
+  }
+
+  // 説明会メモ（項目は全角セミコロン区切り）
+  const briefingItems = (zemi['説明会メモ'] || '')
+    .split('；')
+    .map(item => item.trim())
+    .filter(Boolean);
+  const hasBriefing = briefingItems.length > 0;
+
+  if (hasBriefing) {
+    html += '<p class="grade-section-title">ゼミ説明会（2026年度）での説明</p>';
+    html += '<ul class="zemi-briefing-list">';
+    briefingItems.forEach(item => {
+      html += `<li>${esc(item)}</li>`;
+    });
+    html += '</ul>';
   }
 
   // Student info section — visual bars for 形態 / 活動時間 / 院進検討率
@@ -779,7 +795,7 @@ function openZemiModal(zemi) {
     html += `<div class="modal-desc">${linkify(esc(zemi['備考（公式）']))}</div>`;
   }
 
-  if (!hasOfficial && !hasStudent) {
+  if (!hasOfficial && !hasBriefing && !hasStudent) {
     html += '<p class="no-grade-data">詳細情報はまだ登録されていません。</p>';
   }
 
@@ -829,7 +845,7 @@ function applyZemiFilters() {
     if (activeZemiFields.size > 0 && !activeZemiFields.has(z['分野'])) return false;
     if (zemiSearchQuery) {
       const q = zemiSearchQuery.toLowerCase();
-      const haystack = (z['教員名'] + z['研究テーマ'] + z['3年次の内容'] + z['取っておいた方がいい授業'] + z['使えるリソース'] + z['分野']).toLowerCase();
+      const haystack = (z['教員名'] + z['研究テーマ'] + z['3年次の内容'] + z['取っておいた方がいい授業'] + z['使えるリソース'] + z['分野'] + (z['説明会メモ'] || '')).toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
