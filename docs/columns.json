@@ -21,7 +21,8 @@
     "summary": "外部団体が開催する学生向けビジネスコンテスト「GEMBA AI Challenge」のご紹介です",
     "tags": ["外部イベント", "イベント", "コンテスト", "AI"],
     "date": "2026-09-28",
-    "author": "SDS情報局"
+    "author": "SDS情報局",
+    "hidden": true
   },
   {
     "id": "sds-info-history",
