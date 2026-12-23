@@ -1086,7 +1086,7 @@ function renderTable(lines) {
 async function loadColumns() {
   try {
     const res = await fetch('./columns.json');
-    allColumns = await res.json();
+    allColumns = (await res.json()).filter(col => !col.hidden);
     // Sort by date descending
     allColumns.sort((a, b) => b.date.localeCompare(a.date));
   } catch (e) {
